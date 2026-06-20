@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — DarkMods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+    <div class="bg-blur bg-blur-1"></div>
+    <div class="bg-blur bg-blur-2"></div>
+    <div class="bg-blur bg-blur-3"></div>
+    <div class="bg-blur bg-blur-4"></div>
+
+    <div class="admin-container" id="login-screen">
+        <div class="admin-card">
+            <div class="admin-icon"><i class="fas fa-lock"></i></div>
+            <h1>Админ-панель</h1>
+            <p>Введите пароль для доступа</p>
+            <div class="admin-field"><input type="password" id="admin-password" placeholder="Пароль"></div>
+            <button class="admin-btn" id="login-btn"><i class="fas fa-arrow-right"></i> Войти</button>
+            <p class="admin-error" id="login-error"></p>
+        </div>
+    </div>
+
+    <div class="admin-container" id="admin-panel" style="display:none;">
+        <div class="admin-panel-wrap">
+            <div class="admin-header">
+                <a href="../index.html" class="admin-btn-outline"><i class="fas fa-home"></i> На главную</a>
+                <h1><i class="fas fa-cog"></i> Управление</h1>
+                <button class="admin-btn-outline" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+            </div>
+
+            <div class="admin-card">
+                <h2><i class="fas fa-plus-circle"></i> Добавить мод</h2>
+                <div class="admin-form">
+                    <!-- Умная вставка -->
+                    <div class="admin-field" style="margin-bottom:20px;">
+                        <label><i class="fas fa-magic"></i> Умная вставка</label>
+                        <textarea id="smart-paste" rows="4"
+                            placeholder="Вставь текст поста из Discord/Telegram — я сам заполню поля&#10;&#10;Например:&#10;🔥 GUCCI V3 LEAK by Mirz&#10;Свежий редукс для RAGE MP&#10;Размер: 2.1 ГБ"></textarea>
+                        <button class="admin-btn" id="smart-parse-btn" style="margin-top:8px;"><i
+                                class="fas fa-wand-magic-sparkles"></i> Разобрать текст</button>
+                    </div>
+
+                    <div class="admin-row">
+                        <div class="admin-field"><label>Название *</label><input type="text" id="mod-title"
+                                placeholder="Название мода"></div>
+                        <div class="admin-field"><label>Автор</label><input type="text" id="mod-author"
+                                placeholder="Имя автора"></div>
+                    </div>
+                    <div class="admin-row">
+                        <div class="admin-field">
+                            <label>Категория *</label>
+                            <select id="mod-category">
+                                <option value="">Выберите...</option>
+                                <option value="redux">Редукс</option>
+                                <option value="gunpack">Ганпак</option>
+                                <option value="clothes">Одежда</option>
+                                <option value="world">Мир</option>
+                                <option value="builds">Сборка</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label>Подкатегория</label>
+                            <select id="mod-subcategory">
+                                <option value="">Выберите...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="admin-field"><label>Описание</label><textarea id="mod-description" rows="3"
+                            placeholder="Краткое описание мода"></textarea></div>
+                    <div class="admin-row">
+                        <div class="admin-field">
+                            <label>Картинка мода</label>
+                            <div class="image-upload-area" id="image-upload-area">
+                                <div class="image-upload-placeholder"><i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Перетащите фото, нажмите или Ctrl+V</p><span>JPG, PNG, WEBP (до 5 МБ)</span>
+                                </div>
+                                <img id="image-preview"
+                                    style="display:none; max-width:100%; max-height:200px; border-radius:8px;">
+                                <input type="file" id="mod-image-file" accept="image/*" style="display:none;">
+                            </div>
+                            <div style="display:flex;gap:10px;margin-top:8px;">
+                                <input type="text" id="mod-image-name" placeholder="Название файла (например: mod.jpg)"
+                                    style="flex:1;">
+                                <button class="admin-btn" id="download-image-btn"
+                                    style="display:none;white-space:nowrap;"><i class="fas fa-download"></i> Скачать
+                                    фото</button>
+                            </div>
+                            <input type="hidden" id="mod-image" value="">
+                            <p class="image-hint"><i class="fas fa-info-circle"></i> Загрузи фото, нажми «Скачать фото»
+                                и сохрани в папку <strong>img/mods/</strong></p>
+                        </div>
+                        <div class="admin-field"><label>Размер файла</label><input type="text" id="mod-size"
+                                placeholder="2.1 ГБ"></div>
+                    </div>
+                    <div class="admin-row">
+                        <div class="admin-field"><label>Сервер</label><input type="text" id="mod-server"
+                                placeholder="RAGE MP / MAJESTIC RP"></div>
+                        <div class="admin-field admin-checkbox"><label><input type="checkbox" id="mod-verified" checked>
+                                Проверено</label></div>
+                    </div>
+                    <button class="admin-btn" id="add-mod-btn"><i class="fas fa-plus"></i> Сформировать JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

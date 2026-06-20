@@ -1,0 +1,257 @@
+/* admin.css - Стили для админ-панели */
+
+.admin-container {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.admin-card {
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.admin-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(29, 185, 84, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    color: var(--spotify-green);
+}
+
+.admin-card h1 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.admin-card h2 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.admin-card p {
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.admin-field {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.admin-field label {
+    display: block;
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+    border-color: var(--spotify-green);
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.1);
+}
+
+.admin-field select {
+    cursor: pointer;
+}
+
+.admin-field textarea {
+    resize: vertical;
+}
+
+.admin-row {
+    display: flex;
+    gap: 15px;
+}
+
+.admin-row .admin-field {
+    flex: 1;
+}
+
+.admin-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #b3b3b3;
+}
+
+.admin-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--spotify-green);
+}
+
+.admin-btn {
+    padding: 12px 28px;
+    background: var(--spotify-green);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.admin-btn:hover {
+    background: var(--spotify-green-hover);
+    box-shadow: 0 8px 25px rgba(29, 185, 84, 0.3);
+}
+
+.admin-btn-outline {
+    padding: 10px 20px;
+    background: transparent;
+    color: #b3b3b3;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-btn-outline:hover {
+    border-color: var(--spotify-green);
+    color: var(--spotify-green);
+}
+
+.admin-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.admin-header h1 {
+    font-size: 1.8rem;
+    color: #fff;
+    flex: 1;
+    text-align: center;
+}
+
+.admin-form {
+    text-align: left;
+}
+
+/* Загрузка изображения */
+.image-upload-area {
+    border: 2px dashed #2a2a2a;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #0f0f0f;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-upload-area:hover {
+    border-color: var(--spotify-green);
+    background: rgba(29, 185, 84, 0.05);
+}
+
+.image-upload-area.dragover {
+    border-color: var(--spotify-green);
+    background: rgba(29, 185, 84, 0.1);
+}
+
+.image-upload-placeholder i {
+    font-size: 1.8rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.image-upload-placeholder p {
+    color: #888;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+.image-upload-placeholder span {
+    color: #555;
+    font-size: 0.75rem;
+}
+
+.image-hint {
+    background: rgba(29, 185, 84, 0.05);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(29, 185, 84, 0.1);
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+#export-block textarea {
+    width: 100%;
+    height: 120px;
+    background: #0a0a0a;
+    color: #b3b3b3;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    resize: none;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .admin-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .admin-container {
+        margin: 40px auto;
+    }
+}

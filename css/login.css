@@ -1,0 +1,465 @@
+/* login.css - Стили для кнопки Войти и выпадающего меню */
+
+.user-profile {
+    position: relative;
+    cursor: pointer;
+}
+
+.login-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 340px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    transition: all 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+    z-index: 100;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.login-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.login-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 25px;
+    width: 16px;
+    height: 16px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-bottom: none;
+    border-right: none;
+    transform: rotate(45deg);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-header h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.login-header p {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    background: #0f0f0f;
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.login-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    color: #888;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+}
+
+.login-tab.active {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+.login-tab:hover:not(.active) {
+    color: #b3b3b3;
+}
+
+/* Контейнер */
+.login-forms-wrapper {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    transition: min-height 0.4s ease;
+}
+
+/* Активная форма */
+.login-form.active-form,
+.register-form.active-form,
+.forgot-form.active-form {
+    position: relative;
+    width: 100%;
+    opacity: 1;
+    transform: translateX(0);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+}
+
+/* Скрытые формы */
+.login-form:not(.active-form),
+.register-form:not(.active-form),
+.forgot-form:not(.active-form) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Анимации */
+.slide-out-left {
+    transform: translateX(-120%) !important;
+    opacity: 0 !important;
+}
+
+.slide-in-right {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+}
+
+.slide-from-right {
+    transform: translateX(120%) !important;
+    opacity: 0 !important;
+}
+
+.slide-out-right {
+    transform: translateX(120%) !important;
+    opacity: 0 !important;
+}
+
+.slide-in-left {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+}
+
+.slide-from-left {
+    transform: translateX(-120%) !important;
+    opacity: 0 !important;
+}
+
+/* Поля ввода */
+.login-field {
+    margin-bottom: 15px;
+}
+
+.login-field label {
+    display: block;
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.login-field input:focus {
+    border-color: var(--spotify-green);
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.1);
+}
+
+.login-field input::placeholder {
+    color: #555;
+}
+
+/* Поля с иконкой */
+.login-field-icon .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-field-icon .input-wrapper input {
+    width: 100%;
+    padding: 12px 45px 12px 14px;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.login-field-icon .input-wrapper input:focus {
+    border-color: var(--spotify-green);
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.1);
+}
+
+.login-field-icon .input-wrapper input::placeholder {
+    color: #555;
+}
+
+.login-field-icon .input-wrapper i {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    pointer-events: auto;
+    margin: 0;
+}
+
+.login-field-icon .input-wrapper i:hover {
+    color: var(--spotify-green);
+}
+
+/* Чекбокс */
+.login-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.login-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--spotify-green);
+    cursor: pointer;
+}
+
+.login-checkbox label {
+    cursor: pointer;
+}
+
+.login-checkbox a {
+    color: var(--spotify-green);
+    text-decoration: none;
+}
+
+.login-checkbox a:hover {
+    text-decoration: underline;
+}
+
+/* Кнопка */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--spotify-green);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    margin-top: 5px;
+}
+
+.login-btn:hover {
+    background: var(--spotify-green-hover);
+    box-shadow: 0 8px 25px rgba(29, 185, 84, 0.3);
+    transform: translateY(-1px);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+.login-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Ошибка */
+.login-field input.error {
+    border-color: #e74c3c;
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Футер */
+.login-footer {
+    text-align: center;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #2a2a2a;
+}
+
+.login-footer a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.login-footer a:hover {
+    color: var(--spotify-green);
+}
+
+.login-footer span {
+    color: #555;
+    margin: 0 8px;
+}
+
+/* Адаптация */
+@media (max-width: 600px) {
+    .login-dropdown {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) translateY(-15px);
+        right: auto;
+        width: 90%;
+        max-width: 340px;
+    }
+
+    .login-dropdown.active {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+
+    .login-dropdown::before {
+        display: none;
+    }
+}
+
+/* Меню профиля */
+.profile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    color: #b3b3b3;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+}
+
+.profile-menu-item:hover {
+    background: rgba(29, 185, 84, 0.1);
+    color: #fff;
+    border-color: rgba(29, 185, 84, 0.3);
+}
+
+.profile-menu-item i {
+    width: 20px;
+    color: var(--spotify-green);
+}
+
+#profile-logout {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+#profile-logout:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+#profile-logout-btn {
+    background: #e74c3c !important;
+    color: #fff !important;
+    margin-top: 15px;
+}
+
+#profile-logout-btn:hover {
+    background: #c0392b !important;
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3) !important;
+}
+
+/* Переключатель фона */
+.theme-selector {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.theme-option {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    position: relative;
+}
+
+.theme-option:hover {
+    transform: scale(1.1);
+}
+
+.theme-option.active {
+    border-color: var(--spotify-green);
+    box-shadow: 0 0 15px rgba(29, 185, 84, 0.4);
+}
+
+.theme-option.active::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background: var(--spotify-green);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+}

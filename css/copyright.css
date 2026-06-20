@@ -1,0 +1,274 @@
+/* copyright.css - Стили для страницы Правообладателям */
+
+.copyright-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+}
+
+/* Заголовок */
+.copyright-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.copyright-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(29, 185, 84, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 2rem;
+    color: var(--spotify-green);
+    border: 2px solid rgba(29, 185, 84, 0.25);
+    transition: all 0.3s ease;
+}
+
+.copyright-icon:hover {
+    background: rgba(29, 185, 84, 0.15);
+    box-shadow: 0 0 30px rgba(29, 185, 84, 0.2);
+}
+
+.copyright-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.copyright-header p {
+    font-size: 1.1rem;
+    color: #b3b3b3;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Секции */
+.copyright-section {
+    background: #121212;
+    border-radius: 16px;
+    padding: 35px 40px;
+    margin-bottom: 25px;
+    border: 1px solid #2a2a2a;
+    transition: all 0.3s ease;
+}
+
+.copyright-section:hover {
+    border-color: rgba(29, 185, 84, 0.2);
+    box-shadow: 0 0 30px rgba(29, 185, 84, 0.05);
+}
+
+.copyright-section h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.copyright-section h2 i {
+    color: var(--spotify-green);
+    font-size: 1.2rem;
+}
+
+.copyright-section p {
+    color: #b3b3b3;
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.copyright-section p:last-child {
+    margin-bottom: 0;
+}
+
+.copyright-section strong {
+    color: var(--spotify-green);
+    font-weight: 700;
+}
+
+/* Список требований */
+.copyright-list {
+    list-style: none;
+    padding: 0;
+}
+
+.copyright-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #1a1a1a;
+    color: #b3b3b3;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.copyright-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.copyright-list li:first-child {
+    padding-top: 0;
+}
+
+.copyright-list li i {
+    color: var(--spotify-green);
+    font-size: 1.2rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.copyright-list li:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+/* Контактный блок */
+.contact-section {
+    background: linear-gradient(135deg, #121212 0%, #0d1a0d 100%);
+}
+
+.contact-block {
+    text-align: center;
+    padding: 25px;
+    background: #0a0a0a;
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+}
+
+.contact-label {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 10px !important;
+}
+
+.contact-email {
+    font-size: 1.3rem;
+    color: var(--spotify-green);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
+.contact-email:hover {
+    background: rgba(29, 185, 84, 0.1);
+    box-shadow: 0 0 20px rgba(29, 185, 84, 0.15);
+}
+
+.contact-note {
+    font-size: 0.85rem !important;
+    color: #666 !important;
+    margin-top: 10px !important;
+}
+
+/* Таймлайн */
+.timeline-block {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-block::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #2a2a2a;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -30px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #121212;
+    border: 2px solid var(--spotify-green);
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+    background: var(--spotify-green);
+    box-shadow: 0 0 15px rgba(29, 185, 84, 0.4);
+}
+
+.timeline-content h4 {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.timeline-content p {
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* ===== СТИЛИ ДЛЯ АНИМАЦИЙ ПОЯВЛЕНИЯ ===== */
+.fade-in-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+        transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+    will-change: opacity, transform;
+}
+
+.fade-in-element.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Активная ссылка в подвале */
+.footer-links a.active {
+    color: var(--spotify-green);
+}
+
+/* Адаптация */
+@media (max-width: 768px) {
+    .copyright-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .copyright-section {
+        padding: 25px 20px;
+    }
+
+    .copyright-section h2 {
+        font-size: 1.2rem;
+    }
+
+    .contact-email {
+        font-size: 1.1rem;
+    }
+
+    .timeline-block {
+        padding-left: 25px;
+    }
+}

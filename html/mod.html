@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мод — DarkMods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/mods.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <style>
+        .mod-detail-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0 60px;
+        }
+
+        .mod-detail-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .mod-detail-img {
+            width: 350px;
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px;
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            flex-shrink: 0;
+        }
+
+        .mod-detail-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .mod-detail-info h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .mod-detail-info .author {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .mod-detail-info .author strong {
+            color: #b3b3b3;
+        }
+
+        .mod-detail-info .desc {
+            color: #b3b3b3;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .mod-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .mod-detail-meta span {
+            background: #121212;
+            border: 1px solid #2a2a2a;
+            padding: 10px 16px;
+            border-radius: 10px;
+            color: #b3b3b3;
+            font-size: 0.9rem;
+        }
+
+        .mod-detail-meta span i {
+            color: var(--spotify-green);
+            margin-right: 6px;
+        }
+
+        .mod-detail-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background: var(--spotify-green);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .mod-detail-btn:hover {
+            background: var(--spotify-green-hover);
+            box-shadow: 0 8px 25px rgba(29, 185, 84, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .mod-detail-section {
+            background: #121212;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .mod-detail-section h2 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .mod-detail-section p {
+            color: #b3b3b3;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 700px) {
+            .mod-detail-img {
+                width: 100%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-blur bg-blur-1"></div>
+    <div class="bg-blur bg-blur-2"></div>
+    <div class="bg-blur bg-blur-3"></div>
+    <div class="bg-blur bg-blur-4"></div>
+    <div class="fade-top"></div>
+    <div class="fade-bottom"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo-link">
+                <div class="logo"><i class="fa fa-cloud-download"></i> DARK<span>MODS</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">Главная</a>
+                <a href="../html/mods.html" class="active">Моды</a>
+                <a href="../html/guides.html">Гайды</a>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fas fa-user"></i></div><span>Войти</span><i
+                        class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="mod-detail-page" id="mod-detail">
+            <p style="color:#888;text-align:center;padding:60px;">Загрузка...</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px">
+            <div class="footer-copyright"><i class="fa fa-cloud-download"></i> DarkMods 2026<br><span
+                    style="font-size:.8rem">Все файлы проверены.</span></div>
+            <div class="footer-links"><a href="https://discord.gg/DJ9PyMyn3S"><i class="fab fa-discord"></i>
+                    Discord</a><a href="#"><i class="fab fa-telegram"></i> Telegram</a><a
+                    href="../html/rules.html">Правила</a><a href="../html/copyright.html">Правообладателям</a></div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/copyright.js"></script>
+    <script src="../js/login.js"></script>
+    <script src="../js/mods-loader.js"></script>
+    <script src="../js/mod-detail.js"></script>
+</body>
+
+</html>

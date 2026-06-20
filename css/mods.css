@@ -1,0 +1,520 @@
+/* mods.css - Стили для страницы Модов */
+
+.mods-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+    position: relative;
+}
+
+.mods-hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.mods-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.mods-hero h1 i {
+    color: var(--spotify-green);
+    margin-right: 10px;
+}
+
+.mods-hero p {
+    font-size: 1.1rem;
+    color: #b3b3b3;
+}
+
+/* Фильтры */
+.mods-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 500;
+}
+
+.filter-scroll {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 500;
+}
+
+.filter-tag {
+    padding: 8px 18px;
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.filter-tag:hover,
+.filter-tag.active {
+    background: var(--spotify-green);
+    color: #000;
+    border-color: var(--spotify-green);
+}
+
+/* Выпадающие фильтры */
+.filter-dropdown {
+    position: relative;
+}
+
+.filter-tag-main {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-tag-main i {
+    font-size: 0.65rem;
+    transition: transform 0.3s ease;
+}
+
+.filter-dropdown:hover .filter-tag-main i {
+    transform: rotate(180deg);
+}
+
+.filter-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background: #1a1a1a;
+    border: 1px solid rgba(29, 185, 84, 0.3);
+    border-radius: 12px;
+    padding: 6px;
+    z-index: 999 !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0);
+    transition: all 0.2s cubic-bezier(0.33, 1, 0.68, 1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+}
+
+/* Невидимый мостик между кнопкой и меню */
+.filter-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: transparent;
+    z-index: 1000;
+}
+
+.filter-dropdown:hover .filter-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.filter-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-option:hover {
+    background: rgba(29, 185, 84, 0.1);
+    color: #fff;
+}
+
+.filter-option.active {
+    color: var(--spotify-green);
+    font-weight: 600;
+}
+
+.sort-select {
+    padding: 8px 14px;
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Сетка модов */
+.mods-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Карточка мода */
+.mod-item {
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    overflow: visible;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.mod-item:hover {
+    border-color: rgba(29, 185, 84, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: translateY(-4px);
+    z-index: 2;
+}
+
+.mod-item-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 3;
+    backdrop-filter: blur(5px);
+}
+
+.mod-item-thumb {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-color: #1a1a1a;
+    transition: transform 0.4s ease;
+    border-radius: 14px 14px 0 0;
+}
+
+.mod-item:hover .mod-item-thumb {
+    transform: scale(1.03);
+}
+
+.mod-item-content {
+    padding: 18px;
+}
+
+.mod-item-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.mod-item-tag {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.mod-item-tag[data-type="redux"] {
+    background: rgba(224, 6, 166, 0.15);
+    color: #e006a6;
+}
+
+.mod-item-tag[data-type="gunpack"] {
+    background: rgba(254, 206, 49, 0.15);
+    color: #fece31;
+}
+
+.mod-item-tag[data-type="map"] {
+    background: rgba(52, 152, 219, 0.15);
+    color: #3498db;
+}
+
+.mod-item-tag[data-type="script"] {
+    background: rgba(155, 89, 182, 0.15);
+    color: #9b59b6;
+}
+
+.mod-item-tag[data-type="config"] {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+}
+
+.mod-item-tag.verified {
+    background: rgba(29, 185, 84, 0.1);
+    color: var(--spotify-green);
+}
+
+.mod-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.mod-item-author {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.mod-item-author strong {
+    color: #b3b3b3;
+}
+
+.mod-item-desc {
+    font-size: 0.85rem;
+    color: #b3b3b3;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.mod-item-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.mod-item-meta i {
+    color: #555;
+    margin-right: 3px;
+}
+
+.mod-item-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: var(--spotify-green);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.mod-item-btn:hover {
+    background: var(--spotify-green-hover);
+    box-shadow: 0 8px 20px rgba(29, 185, 84, 0.3);
+}
+
+/* Пагинация */
+.mods-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.page-btn {
+    width: 40px;
+    height: 40px;
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-btn:hover,
+.page-btn.active {
+    background: var(--spotify-green);
+    color: #000;
+    border-color: var(--spotify-green);
+}
+
+/* Адаптация */
+@media (max-width: 1200px) {
+    .mods-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .mods-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .mods-hero h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .mods-grid {
+        grid-template-columns: 1fr;
+    }
+    .mods-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-dropdown-menu {
+        left: 50%;
+        transform: translateX(-50%) translateY(-8px);
+    }
+    .filter-dropdown:hover .filter-dropdown-menu {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Поиск */
+.mods-search {
+    margin-bottom: 25px;
+}
+
+.search-wrapper {
+    position: relative;
+    max-width: 500px;
+}
+
+.search-wrapper i.fa-search {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 1rem;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 14px 45px 14px 48px;
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-wrapper input:focus {
+    border-color: var(--spotify-green);
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.1);
+}
+
+.search-wrapper input::placeholder {
+    color: #555;
+}
+
+.search-clear {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px;
+}
+
+.search-clear:hover {
+    color: #fff;
+}
+
+/* Подсветка совпадений */
+.mod-item.hidden-by-search {
+    display: none;
+}
+
+/* Убираем подчёркивание у фильтров-ссылок */
+.filter-scroll a.filter-tag {
+    text-decoration: none;
+}
+
+.filter-scroll a.filter-tag::after {
+    display: none !important;
+}
+
+.filter-scroll a.filter-tag:hover {
+    text-decoration: none;
+}
+
+/* Активная категория */
+.filter-dropdown .filter-tag-main.active {
+    background: var(--spotify-green);
+    color: #000;
+    border-color: var(--spotify-green);
+}
+
+/* Подкатегории */
+.subcategory-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.subcategory-tag {
+    padding: 6px 16px;
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.subcategory-tag:hover,
+.subcategory-tag.active {
+    background: var(--spotify-green);
+    color: #000;
+    border-color: var(--spotify-green);
+}
+
+.subcategory-tag::after {
+    display: none !important;
+}
+
+/* Убираем подчёркивание у ссылок в выпадающем меню */
+.filter-dropdown-menu a.filter-option {
+    text-decoration: none;
+}
+
+.filter-dropdown-menu a.filter-option::after {
+    display: none !important;
+}
+
+.filter-dropdown-menu a.filter-option:hover {
+    text-decoration: none;
+}

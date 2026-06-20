@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моды — DarkMods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/mods.css">
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+    <div class="bg-blur bg-blur-1"></div>
+    <div class="bg-blur bg-blur-2"></div>
+    <div class="bg-blur bg-blur-3"></div>
+    <div class="bg-blur bg-blur-4"></div>
+    <div class="fade-top"></div>
+    <div class="fade-bottom"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo-link">
+                <div class="logo"><i class="fa fa-cloud-download"></i> DARK<span>MODS</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">Главная</a>
+                <a href="../html/mods.html" class="active">Моды</a>
+                <a href="../html/guides.html">Гайды</a>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fas fa-user"></i></div><span>Войти</span><i
+                        class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="mods-page" data-category="all" data-subcategory="all">
+            <div class="mods-hero fade-in-element">
+                <h1><i class="fas fa-box-open"></i> Каталог модов</h1>
+                <p>340+ проверенных модов для GTA 5 RP.</p>
+            </div>
+
+            <div class="mods-search fade-in-element">
+                <div class="search-wrapper"><i class="fas fa-search"></i><input type="text" id="mods-search-input"
+                        placeholder="Поиск модов..."><button class="search-clear" id="search-clear"><i
+                            class="fas fa-times"></i></button></div>
+            </div>
+
+            <div class="mods-filter fade-in-element">
+                <div class="filter-scroll">
+                    <button class="filter-tag active" data-filter="all">Всё</button>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-tag filter-tag-main" data-filter="redux">Редуксы <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown-menu">
+                            <button class="filter-option active" data-sub="all" data-cat="redux">Всё</button>
+                            <button class="filter-option" data-sub="privat" data-cat="redux">Приват</button>
+                            <button class="filter-option" data-sub="free-privat" data-cat="redux">Free Privat</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-tag filter-tag-main" data-filter="gunpack">Ганпаки <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown-menu">
+                            <button class="filter-option active" data-sub="all" data-cat="gunpack">Всё</button>
+                            <button class="filter-option" data-sub="privat" data-cat="gunpack">Приват</button>
+                            <button class="filter-option" data-sub="free-privat" data-cat="gunpack">Free Privat</button>
+                            <button class="filter-option" data-sub="revolver" data-cat="gunpack">Револьвер</button>
+                            <button class="filter-option" data-sub="carbine" data-cat="gunpack">Карабин</button>
+                            <button class="filter-option" data-sub="sounds" data-cat="gunpack">Звуки</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-tag filter-tag-main" data-filter="clothes">Одежда <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown-menu">
+                            <button class="filter-option active" data-sub="all" data-cat="clothes">Всё</button>
+                            <button class="filter-option" data-sub="privat" data-cat="clothes">Приват</button>
+                            <button class="filter-option" data-sub="free-privat" data-cat="clothes">Free Privat</button>
+                            <button class="filter-option" data-sub="tattoo" data-cat="clothes">Тату</button>
+                            <button class="filter-option" data-sub="gloves" data-cat="clothes">Перчатки</button>
+                            <button class="filter-option" data-sub="top" data-cat="clothes">Верх</button>
+                            <button class="filter-option" data-sub="bottom" data-cat="clothes">Низ</button>
+                            <button class="filter-option" data-sub="backpacks" data-cat="clothes">Рюкзаки</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-tag filter-tag-main" data-filter="world">Мир <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown-menu">
+                            <button class="filter-option active" data-sub="all" data-cat="world">Всё</button>
+                            <button class="filter-option" data-sub="free-privat" data-cat="world">Free Privat</button>
+                            <button class="filter-option" data-sub="roads" data-cat="world">Дороги</button>
+                            <button class="filter-option" data-sub="grass" data-cat="world">Трава</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-tag filter-tag-main" data-filter="builds">Сборки <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown-menu">
+                            <button class="filter-option active" data-sub="all" data-cat="builds">Всё</button>
+                            <button class="filter-option" data-sub="privat" data-cat="builds">Приват</button>
+                            <button class="filter-option" data-sub="free-privat" data-cat="builds">Free Privat</button>
+                            <button class="filter-option" data-sub="full" data-cat="builds">Полные сборки</button>
+                            <button class="filter-option" data-sub="minimal" data-cat="builds">Минималистичные</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-tag filter-tag-main" data-filter="other">Другое <i
+                                class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown-menu">
+                            <button class="filter-option active" data-sub="all" data-cat="other">Всё</button>
+                            <button class="filter-option" data-sub="settings" data-cat="other">settings.xml</button>
+                            <button class="filter-option" data-sub="programs" data-cat="other">Разные проги</button>
+                            <button class="filter-option" data-sub="publishers" data-cat="other">Издатели</button>
+                            <button class="filter-option" data-sub="services" data-cat="other">Услуги</button>
+                            <button class="filter-option" data-sub="order" data-cat="other">Заказать мод</button>
+                            <button class="filter-option" data-sub="upload" data-cat="other">Загрузить мод</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-sort">
+                    <select class="sort-select">
+                        <option>Сначала новые</option>
+                        <option>Сначала популярные</option>
+                        <option>По названию</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mods-grid"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px">
+            <div class="footer-copyright"><i class="fa fa-cloud-download"></i> DarkMods 2026 — моды для GTA 5
+                RP<br><span style="font-size:.8rem">Все файлы проверены.</span></div>
+            <div class="footer-links"><a href="https://discord.gg/DJ9PyMyn3S"><i class="fab fa-discord"></i>
+                    Discord</a><a href="#"><i class="fab fa-telegram"></i> Telegram</a><a
+                    href="../html/rules.html">Правила</a><a href="../html/copyright.html">Правообладателям</a></div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/copyright.js"></script>
+    <script src="../js/login.js"></script>
+    <script src="../js/mods-loader.js"></script>
+</body>
+
+</html>
